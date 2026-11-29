@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практическая работа 2. SQL-запросы к данным</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="../index.html">
+      <span class="logo-badge">BI</span>
+      <span>Бизнес-аналитика</span>
+    </a>
+    <nav class="main-nav">
+      <a href="../index.html">Главная</a>
+      <a href="../lectures/lecture-2.html">Лекции</a>
+      <a href="practice-2.html" class="active">Практикум</a>
+      <a href="../test.html">Тест</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="../index.html">Главная</a> → Практикум → Работа 2</div>
+    <h1>Практическая работа № 2. SQL-запросы к данным</h1>
+    <div class="page-meta">Освоение основных операций · DB Browser for SQLite · 20 шагов</div>
+  </div>
+</section>
+
+<div class="container layout">
+  <aside class="toc">
+    <h2>Содержание</h2>
+    <ol>
+      <li><a href="#goal">Цель и подготовка</a></li>
+      <li><a href="#steps">Пошаговая инструкция</a></li>
+      <li><a href="#result">Ожидаемый результат</a></li>
+      <li><a href="#questions">Контрольные вопросы</a></li>
+    </ol>
+  </aside>
+
+  <article class="content">
+    <div class="goal-box" id="goal">
+      <b>Цель работы</b>
+      Освоить базовые операции SQL: выборку столбцов, фильтрацию, сортировку, агрегаты,
+      группировку, фильтрацию групп и соединение таблиц. Научиться проверять результат
+      запроса и выгружать его для дальнейшего анализа.
+    </div>
+
+    <h2>Необходимое программное обеспечение</h2>
+    <ul>
+      <li>DB Browser for SQLite: бесплатная программа с графическим интерфейсом.
+          Скачать: <a href="https://sqlitebrowser.org/dl/" target="_blank" rel="noopener">sqlitebrowser.org/dl</a>.</li>
+      <li>Браузер и текстовый редактор (для сохранения запросов).</li>
+    </ul>
+    <p>
+      Устанавливать сервер баз данных не нужно: SQLite хранит всю базу в одном файле.
+      На Windows удобно выбрать версию <i>Portable</i>: она работает без установки.
+    </p>
+
+    <h2>Исходные данные</h2>
+    <p>
+      Используется тот же файл
+      <a href="../assets/data/sellers_quality_demo.csv" download>sellers_quality_demo.csv</a>,
+      что и в первой работе: 108 строк, разделитель «точка с запятой», кодировка UTF-8.
+    </p>
+
+    <h2 id="steps">Пошаговая инструкция</h2>
+    <ol>
+      <li>Скачайте DB Browser for SQLite и запустите программу.</li>
+      <li>Создайте базу: <b>Файл → Новая база данных</b>. Выберите папку, введите имя
+          <code>sellers.db</code> и нажмите <b>Сохранить</b>.</li>
+      <li>В диалоге создания таблицы нажмите <b>Отмена</b>: таблицу мы импортируем из файла.</li>
+      <li>Импортируйте CSV: <b>Файл → Импорт → Таблица из CSV-файла…</b></li>
+      <li>Выберите <code>sellers_quality_demo.csv</code>. В окне импорта укажите:
+        <ul>
+          <li><b>Имя таблицы:</b> <code>sellers_quality</code>;</li>
+          <li><b>Разделитель полей:</b> <code>;</code> (точка с запятой);</li>
+          <li><b>Кодировка:</b> UTF-8;</li>
+          <li>галочку «Имена столбцов в первой строке».</li>
+        </ul>
+        Нажмите <b>ОК</b>, затем <b>Сохранить</b> (Ctrl+S), чтобы записать данные в файл базы.
+      </li>
+      <li>Проверьте структуру: вкладка «Структура базы данных» должна показать таблицу
+          <code>sellers_quality</code> с 12 столбцами. Если числовые столбцы определились как
+          <code>TEXT</code>, это не страшно: SQLite преобразует значения при вычислениях,
+          но аккуратнее изменить тип на <code>INTEGER</code> или <code>REAL</code>. Для этого есть
+          кнопка «Изменить таблицу».</li>
+      <li>Откройте вкладку «Выполнить SQL». Все дальнейшие запросы вводите в верхнее поле
+          и запускайте кнопкой <b>▶</b> (или клавишей <b>F5</b>).</li>
+      <li>Проверьте количество строк:
+          <br><code>SELECT COUNT(*) AS total_rows FROM sellers_quality;</code>
+          <br>Ожидаемый результат: 108.</li>
+      <li>Выведите первые десять строк, чтобы увидеть структуру:
+          <br><code>SELECT seller_name, country, month, orders, gmv_rub FROM sellers_quality LIMIT 10;</code></li>
+      <li>Отфильтруйте данные по двум условиям: продавцы из Китая за октябрь:
+          <br><code>SELECT seller_name, orders, defect_returns FROM sellers_quality WHERE country = 'Китай' AND month = '2026-10';</code>
+          <br>Сколько строк вернулось? Сверьте с числом продавцов из Китая.</li>
+      <li>Отсортируйте по убыванию оборота и оставьте пять лучших:
+          <br><code>SELECT seller_name, gmv_rub FROM sellers_quality WHERE month = '2026-10' ORDER BY gmv_rub DESC LIMIT 5;</code>
+          <br>Первая строка должна быть <b>SportLine Pro</b> с оборотом 13 166 400 ₽.</li>
+      <li>Посчитайте агрегаты по всей таблице:
+          <br><code>SELECT SUM(orders) AS orders_total, SUM(gmv_rub) AS gmv_total, ROUND(AVG(csat), 2) AS csat_avg FROM sellers_quality;</code></li>
+      <li>Сгруппируйте по странам и посчитайте ключевую метрику:
+<pre style="background:#f4f7fb;border:1px solid #d8e0e9;border-radius:10px;padding:14px;overflow-x:auto;font-size:14px"><code>SELECT
+    country,
+    SUM(orders) AS orders_total,
+    SUM(gmv_rub) AS gmv_total,
+    ROUND(100.0 * SUM(defect_returns) / SUM(delivered_orders), 2) AS defect_rate_pct
+FROM sellers_quality
+WHERE month = '2026-10'
+GROUP BY country
+ORDER BY gmv_total DESC;</code></pre>
+          Сравните результат с таблицей стран из первой работы, значения должны совпасть.</li>
+      <li>Отфильтруйте группы с помощью <code>HAVING</code>: оставьте страны с числом доставленных
+          заказов не менее 2 500:
+          <br><code>HAVING SUM(delivered_orders) &gt;= 2500</code>
+          <br>В результате останутся только Турция, Россия и ОАЭ. Объясните, почему запись
+          отсеялась.</li>
+      <li>Добавьте вычисляемый признак риска через <code>CASE</code>:
+<pre style="background:#f4f7fb;border:1px solid #d8e0e9;border-radius:10px;padding:14px;overflow-x:auto;font-size:14px"><code>SELECT
+    seller_name,
+    SUM(delivered_orders) AS delivered,
+    ROUND(100.0 * SUM(defect_returns) / SUM(delivered_orders), 2) AS defect_rate_pct,
+    CASE
+        WHEN 100.0 * SUM(defect_returns) / SUM(delivered_orders) &gt; 4 THEN 'риск'
+        ELSE 'норма'
+    END AS risk_status
+FROM sellers_quality
+WHERE month = '2026-10'
+GROUP BY seller_name
+HAVING SUM(delivered_orders) &gt;= 100
+ORDER BY defect_rate_pct DESC;</code></pre></li>
+      <li>Создайте вспомогательную таблицу стран и регионов для соединения:
+          <br><code>CREATE TABLE country_region (country TEXT PRIMARY KEY, region TEXT);</code>
+          <br>Затем выполните три вставки:
+          <br><code>INSERT INTO country_region VALUES ('Китай', 'Азия');</code>
+          <br><code>INSERT INTO country_region VALUES ('Гонконг', 'Азия');</code>
+          <br><code>INSERT INTO country_region VALUES ('ОАЭ', 'Ближний Восток');</code>
+          <br><code>INSERT INTO country_region VALUES ('Турция', 'Ближний Восток');</code>
+          <br><code>INSERT INTO country_region VALUES ('Россия', 'СНГ');</code></li>
+      <li>Соедините таблицы и посчитайте показатели по регионам:
+<pre style="background:#f4f7fb;border:1px solid #d8e0e9;border-radius:10px;padding:14px;overflow-x:auto;font-size:14px"><code>SELECT
+    cr.region,
+    SUM(sq.orders) AS orders_total,
+    ROUND(100.0 * SUM(sq.defect_returns) / SUM(sq.delivered_orders), 2) AS defect_rate_pct
+FROM sellers_quality sq
+JOIN country_region cr ON sq.country = cr.country
+WHERE sq.month = '2026-10'
+GROUP BY cr.region
+ORDER BY defect_rate_pct DESC;</code></pre></li>
+      <li>Сохраните все запросы в файл: вкладка «Выполнить SQL» → кнопка «Сохранить SQL»,
+          имя файла <code>ПР2_Фамилия.sql</code> (набор запросов сохраняется целиком).</li>
+      <li>Выгрузите результат последнего запроса: правой кнопкой по таблице результатов →
+          «Сохранить результаты как…» → CSV. Назовите файл <code>regions.csv</code>.</li>
+      <li>Сохраните базу (Ctrl+S) и закройте программу. Убедитесь, что файл <code>sellers.db</code>
+          сохранился в выбранной папке.</li>
+    </ol>
+
+    <h2 id="result">Ожидаемый результат</h2>
+    <div class="result-box">
+      <b>Что должно получиться</b>
+      Файл базы <code>sellers.db</code> с таблицами <code>sellers_quality</code> и
+      <code>country_region</code>, файл запросов <code>ПР2_Фамилия.sql</code> и выгрузка
+      <code>regions.csv</code>.
+      <br><br>
+      Эталонные значения для самопроверки (октябрь 2026 года):
+      <ul>
+        <li>всего строк в таблице: 108;</li>
+        <li>всего заказов: 18 025, общий DefRate: 3,87 %;</li>
+        <li>лидер по обороту: SportLine Pro, 13 166 400 ₽;</li>
+        <li>после <code>HAVING SUM(delivered_orders) &gt;= 2500</code> остаются Турция, Россия, ОАЭ;</li>
+        <li>самый высокий DefRate среди продавцов с выборкой от 100 доставленных заказов
+            у Aurora Trade (9,43 %).</li>
+      </ul>
+    </div>
+
+    <h2 id="questions">Контрольные вопросы</h2>
+    <div class="questions">
+      <ol>
+        <li>Чем <code>WHERE</code> отличается от <code>HAVING</code> и почему их нельзя менять местами?</li>
+        <li>Почему в формуле DefRate используется <code>SUM(defect_returns) / SUM(delivered_orders)</code>,
+            а не <code>AVG(defect_returns / delivered_orders)</code>?</li>
+        <li>Что произойдёт, если в <code>JOIN</code> не указать условие соединения?</li>
+        <li>Зачем нужен <code>ORDER BY</code>, если данные можно отсортировать в Excel?</li>
+        <li>Как проверить, что запрос не потерял строки при соединении таблиц?</li>
+      </ol>
+    </div>
+
+    <div class="pager">
+      <a class="btn secondary" href="practice-1.html">← Работа 1</a>
+      <a class="btn" href="practice-3.html">Практическая работа 3. Дашборд →</a>
+    </div>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>Курс «Введение в бизнес-аналитику и визуализацию данных»</div>
+    <div>Клокова Екатерина Петровна, ПИ-4-10(2022), 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#24425f"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #3a6ea5; stroke-width: 2; rx: 12; }
+      .box2 { fill: #eef2f6; stroke: #3a6ea5; stroke-width: 2; rx: 12; }
+      .ttl { font: 600 16px 'Segoe UI', Arial, sans-serif; fill: #24425f; }
+      .sub { font: 13px 'Segoe UI', Arial, sans-serif; fill: #555555; }
+      .arr { stroke: #24425f; stroke-width: 2.5; marker-end: url(#arrow); }
+      .cap { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #a06a1e; }
+    </style>
+  </defs>
+
+  <rect class="box" x="15" y="105" width="150" height="105"/>
+  <text class="ttl" x="90" y="140" text-anchor="middle">Источники</text>
+  <text class="sub" x="90" y="164" text-anchor="middle">CRM, ERP, сайт,</text>
+  <text class="sub" x="90" y="183" text-anchor="middle">файлы, API</text>
+
+  <rect class="box2" x="205" y="105" width="140" height="105"/>
+  <text class="ttl" x="275" y="140" text-anchor="middle">ETL / ELT</text>
+  <text class="sub" x="275" y="164" text-anchor="middle">извлечение,</text>
+  <text class="sub" x="275" y="183" text-anchor="middle">очистка, загрузка</text>
+
+  <rect class="box" x="385" y="105" width="150" height="105"/>
+  <text class="ttl" x="460" y="140" text-anchor="middle">Хранилище</text>
+  <text class="sub" x="460" y="164" text-anchor="middle">DWH: история,</text>
+  <text class="sub" x="460" y="183" text-anchor="middle">единые правила</text>
+
+  <rect class="box2" x="575" y="105" width="140" height="105"/>
+  <text class="ttl" x="645" y="140" text-anchor="middle">Витрины</text>
+  <text class="sub" x="645" y="164" text-anchor="middle">данные под</text>
+  <text class="sub" x="645" y="183" text-anchor="middle">конкретные задачи</text>
+
+  <rect class="box" x="755" y="105" width="130" height="105"/>
+  <text class="ttl" x="820" y="140" text-anchor="middle">BI</text>
+  <text class="sub" x="820" y="164" text-anchor="middle">дашборды,</text>
+  <text class="sub" x="820" y="183" text-anchor="middle">отчёты</text>
+
+  <line class="arr" x1="165" y1="157" x2="197" y2="157"/>
+  <line class="arr" x1="345" y1="157" x2="377" y2="157"/>
+  <line class="arr" x1="535" y1="157" x2="567" y2="157"/>
+  <line class="arr" x1="715" y1="157" x2="747" y2="157"/>
+
+  <text class="cap" x="90" y="265" text-anchor="middle">«сырые» данные</text>
+  <text class="cap" x="460" y="265" text-anchor="middle">единая версия правды</text>
+  <text class="cap" x="820" y="265" text-anchor="middle">решения людей</text>
+
+  <path d="M 820 225 L 820 300 L 90 300 L 90 225" fill="none" stroke="#a06a1e" stroke-width="2" stroke-dasharray="7 6"/>
+  <text class="sub" x="455" y="322" text-anchor="middle">обратная связь: новые вопросы к данным → новые витрины и метрики</text>
+</svg>

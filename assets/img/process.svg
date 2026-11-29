@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#24425f"/>
+    </marker>
+    <style>
+      .b { fill: #ffffff; stroke: #3a6ea5; stroke-width: 2; rx: 10; }
+      .b2 { fill: #eef2f6; stroke: #3a6ea5; stroke-width: 2; rx: 10; }
+      .t { font: 600 13.5px 'Segoe UI', Arial, sans-serif; fill: #24425f; }
+      .s { font: 12px 'Segoe UI', Arial, sans-serif; fill: #555555; }
+      .a { stroke: #24425f; stroke-width: 2; marker-end: url(#a6); }
+    </style>
+  </defs>
+
+  <rect class="b" x="15" y="70" width="130" height="82"/>
+  <text class="t" x="80" y="98" text-anchor="middle">Сигнал</text>
+  <text class="s" x="80" y="118" text-anchor="middle">алерт: доля</text>
+  <text class="s" x="80" y="136" text-anchor="middle">возвратов выросла</text>
+
+  <rect class="b2" x="170" y="70" width="130" height="82"/>
+  <text class="t" x="235" y="98" text-anchor="middle">Выгрузка</text>
+  <text class="s" x="235" y="118" text-anchor="middle">данные о возвратах</text>
+  <text class="s" x="235" y="136" text-anchor="middle">из BI-системы</text>
+
+  <rect class="b" x="325" y="70" width="130" height="82"/>
+  <text class="t" x="390" y="98" text-anchor="middle">Проверка</text>
+  <text class="s" x="390" y="118" text-anchor="middle">причины, фото,</text>
+  <text class="s" x="390" y="136" text-anchor="middle">история продавца</text>
+
+  <rect class="b2" x="480" y="70" width="130" height="82"/>
+  <text class="t" x="545" y="98" text-anchor="middle">Решение</text>
+  <text class="s" x="545" y="118" text-anchor="middle">норма / риск /</text>
+  <text class="s" x="545" y="136" text-anchor="middle">нарушение</text>
+
+  <rect class="b" x="635" y="70" width="130" height="82"/>
+  <text class="t" x="700" y="98" text-anchor="middle">Действие</text>
+  <text class="s" x="700" y="118" text-anchor="middle">уведомление,</text>
+  <text class="s" x="700" y="136" text-anchor="middle">ограничение выплат</text>
+
+  <rect class="b2" x="790" y="70" width="95" height="82"/>
+  <text class="t" x="837" y="98" text-anchor="middle">Анализ</text>
+  <text class="s" x="837" y="118" text-anchor="middle">эффект</text>
+  <text class="s" x="837" y="136" text-anchor="middle">мер</text>
+
+  <line class="a" x1="145" y1="111" x2="162" y2="111"/>
+  <line class="a" x1="300" y1="111" x2="317" y2="111"/>
+  <line class="a" x1="455" y1="111" x2="472" y2="111"/>
+  <line class="a" x1="610" y1="111" x2="627" y2="111"/>
+  <line class="a" x1="765" y1="111" x2="782" y2="111"/>
+
+  <path d="M 837 152 C 837 230, 80 230, 80 152" fill="none" stroke="#a06a1e" stroke-width="2" stroke-dasharray="7 6"/>
+  <text class="s" x="455" y="252" text-anchor="middle" fill="#a06a1e">обратная связь: результаты анализа уточняют пороги и правила</text>
+
+  <text class="s" x="455" y="285" text-anchor="middle">На каждом шаге фиксируются дата, ответственный и версия данных</text>
+</svg>

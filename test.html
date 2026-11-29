@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Итоговый тест по курсу «Введение в бизнес-аналитику»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html"><span class="logo-badge">BI</span>Бизнес-аналитика</a>
+    <nav class="main-nav">
+      <a href="index.html">Главная</a>
+      <a href="lectures/lecture-1.html">Лекции</a>
+      <a href="practice/practice-1.html">Практикум</a>
+      <a href="test.html" class="active">Тест</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Главная</a> / Итоговый тест</div>
+    <h1>Итоговый тест</h1>
+    <div class="page-meta">30 вопросов, проверка автоматическая, количество попыток не ограничено</div>
+  </div>
+</div>
+
+<div class="container" style="padding-top:20px">
+
+  <div class="test-intro">
+    <h2>Правила</h2>
+    <p>
+      Тест составлен по материалу трёх лекций и трёх практических работ. За каждый вопрос
+      даётся 1 балл, максимальная сумма 30 баллов. В вопросах на сопоставление и
+      последовательность балл начисляется только за полностью правильный ответ.
+    </p>
+    <p>
+      В тесте 10 вопросов с выбором одного ответа из четырёх, 8 вопросов с кратким ответом,
+      6 заданий на сопоставление и 6 на последовательность. В вопросах на сопоставление нужно
+      выбрать подходящий вариант для каждого элемента, в заданиях на последовательность нужно расставить элементы кнопками ↑ и ↓.
+    </p>
+    <p>Оценка выставляется по числу верных ответов:</p>
+    <table>
+      <thead>
+        <tr><th>Верных ответов</th><th>Оценка</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>27–30</td><td><span class="grade g5">Отлично</span></td></tr>
+        <tr><td>23–26</td><td><span class="grade g4">Хорошо</span></td></tr>
+        <tr><td>18–22</td><td><span class="grade g3">Удовлетворительно</span></td></tr>
+        <tr><td>0–17</td><td><span class="grade g2">Неудовлетворительно</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      Ответьте на все вопросы и нажмите «Проверить ответы». На экране появятся баллы,
+      оценка и номера вопросов, в которых были ошибки.
+    </p>
+  </div>
+
+  <form class="test-form" id="testForm"></form>
+
+  <div class="test-actions">
+    <button class="btn" type="submit" form="testForm" id="submitTest">Проверить ответы</button>
+    <button class="btn ghost" type="button" id="resetTest">Сбросить ответы</button>
+    <span class="hint">Всего вопросов: 30</span>
+  </div>
+
+  <div class="result-panel" id="resultPanel">
+    <h2>Результат</h2>
+    <div class="score-line">
+      Правильных ответов: <b id="scoreValue">0</b> из <span id="scoreMax">30</span>
+    </div>
+    <p><span class="grade" id="gradeBadge"></span></p>
+    <p id="resultText"></p>
+    <p class="breakdown" id="wrongList"></p>
+    <div class="test-actions" style="margin-bottom:0">
+      <button class="btn" type="button" id="retakeTest">Пройти заново</button>
+      <a class="btn secondary" href="index.html">На главную</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>Курс «Введение в бизнес-аналитику и визуализацию данных»</div>
+    <div>Клокова Е. П., ПИ-4-10(2022), 2026</div>
+  </div>
+</footer>
+
+<script src="js/test.js"></script>
+</body>
+</html>
